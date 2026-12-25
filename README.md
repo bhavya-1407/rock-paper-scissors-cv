@@ -1,75 +1,112 @@
-# ✊ Rock Paper Scissors – Computer Vision Game
+# ✊ Rock Paper Scissors – Computer Vision
 
-A real-time Rock Paper Scissors game built using **Computer Vision and Machine Learning**. The project uses a webcam to detect hand gestures, classify them into Rock, Paper, or Scissors, and play against a computer opponent.
+A simple Rock Paper Scissors game that explores the intersection of **Python, Machine Learning, and Computer Vision**.
 
-The goal is to build a gesture recognition system that works with different hand orientations and angles rather than relying on a single fixed hand position.
+This project started as an opportunity to explore how computers can interpret human gestures through a webcam. Using hand landmark detection and a machine learning model, the game recognizes Rock, Paper, and Scissors gestures in real time and lets the user play against a computer opponent.
 
-## 🚀 Features
+More than just building a game, this project has been a hands-on learning experience in data collection, feature extraction, model training, and real-time prediction.
 
-- **Real-time Hand Detection:** Detects hand landmarks using MediaPipe.
-- **Gesture Classification:** Uses a Machine Learning model to recognize Rock, Paper, and Scissors.
-- **Angle-Based Recognition:** Trains the model with different hand orientations to improve robustness.
-- **Feature Extraction:** Converts hand landmarks into numerical features for classification.
-- **Interactive Gameplay:** Play against a computer that randomly selects its move.
-- **Live Score Tracking:** Keeps track of user and computer scores across rounds.
-- **Game Controls:** Replay rounds or quit whenever needed.
+## 🌱 About the Project
 
-## 🛠️ Technologies Used
+The idea behind this project was to understand how a computer can recognize hand gestures without explicitly programming rules for every possible hand position.
 
-| Technology | Purpose |
+Instead of relying on predefined images or fixed patterns, the project uses hand landmarks extracted through MediaPipe and a Random Forest classifier trained on collected gesture data.
+
+**Current Status:** The model is currently trained exclusively on my own hand gesture data. Consequently, it works best with my hand and may not reliably recognize gestures from other people. Expanding the dataset to include multiple participants is one of the next steps in this exploration.
+
+## ✨ Features
+
+- Real-time hand detection using a webcam.
+- Detection of 21 hand landmarks using MediaPipe.
+- Feature extraction using normalized landmark coordinates and pairwise distances.
+- Machine learning-based classification of Rock, Paper, and Scissors.
+- Random computer-generated moves.
+- Interactive countdown before each round.
+- Score tracking across multiple rounds.
+- Replay and quit functionality.
+
+## 🛠️ Tech Stack
+
+| Technology | Usage |
 |---|---|
 | Python | Core programming language |
 | OpenCV | Webcam access and image processing |
 | MediaPipe | Hand landmark detection |
-| Scikit-learn | Gesture classification |
-| NumPy | Numerical operations |
-| Pandas | Dataset management |
+| Scikit-learn | Random Forest classification |
+| NumPy | Numerical computations |
+| Pandas | Dataset handling |
 | Joblib | Saving and loading the trained model |
 
 ## 🧠 How It Works
 
-The project follows a machine learning pipeline:
+The project follows a basic machine learning pipeline.
 
-**1. Hand Detection**
+### 1. Hand Detection
 
-MediaPipe HandLandmarker detects 21 landmarks on the hand using webcam input.
+MediaPipe HandLandmarker detects 21 landmarks on the user's hand through webcam input.
 
-**2. Feature Extraction**
+### 2. Feature Extraction
 
-The detected landmarks are converted into numerical features.
+Raw landmark coordinates are converted into numerical features that can be used by a machine learning model.
 
-- 21 hand landmarks are extracted.
-- Landmark coordinates are normalized relative to the wrist and hand size.
-- Pairwise distances between landmarks are calculated.
-- This produces 210 numerical features for each hand gesture.
+- Extracts 21 hand landmarks.
+- Normalizes coordinates relative to the wrist and hand size.
+- Calculates pairwise distances between landmarks.
+- Produces 210 numerical features for each sample.
 
-**3. Dataset Collection**
+### 3. Data Collection
 
-Hand gesture samples are collected for three classes:
+Gesture samples are collected and stored in a CSV dataset.
+
+The dataset contains three classes:
 
 - ROCK
 - PAPER
 - SCISSORS
 
-The dataset includes variations in hand orientations and angles to make the model more adaptable to different ways of showing gestures.
+Different hand orientations and angles are included to explore how variations in gesture positioning affect recognition.
 
-**4. Model Training**
+**Dataset limitation:** All currently collected samples belong to my own hand. The model has not yet been trained or evaluated across multiple participants.
+
+### 4. Model Training
 
 A Random Forest Classifier is trained using the extracted features.
 
-The dataset is divided into training and testing sets using an 80:20 split.
+- Training-test split: 80:20
+- Number of estimators: 100
+- Stratified train-test splitting
+- Model saved using Joblib as `gesture_model.pkl`
 
-The trained model is saved as `gesture_model.pkl`.
+### 5. Real-Time Prediction
 
-**5. Real-Time Prediction**
+The webcam continuously captures frames, detects hand landmarks, extracts features, and passes them to the trained classifier.
 
-The webcam captures the user's hand, extracts its features, and passes them to the trained model to predict the gesture.
+The predicted gesture is then displayed on the screen.
 
-**6. Gameplay**
+### 6. Game Logic
 
-The computer randomly selects a gesture, and the winner is determined using the standard Rock Paper Scissors rules.
+The computer randomly generates its move.
 
-## 📂 Project Structure
+The user's predicted gesture and the computer's choice are compared to determine the winner. Scores are maintained across rounds until the user exits the game.
+
+## 📊 Initial Model Results
+
+| Parameter | Value |
+|---|---|
+| Classifier | Random Forest |
+| Gesture Classes | 3 |
+| Total Samples | 1,155 |
+| Rock Samples | 365 |
+| Paper Samples | 386 |
+| Scissors Samples | 404 |
+| Extracted Features | 210 |
+| Training-Test Split | 80:20 |
+| Number of Estimators | 100 |
+| Test Accuracy | 96.54% |
+
+*Note: This accuracy was obtained using a random split of data collected from my own hand. It does not represent the model's accuracy on unseen people.*
+
+## 📁 Project Structure
 
 ```text
 adv_rock_paper_scissors/
@@ -93,7 +130,15 @@ adv_rock_paper_scissors/
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Python 3.9 or compatible version supported by the installed dependencies.
+- A working webcam.
+- Git.
+
+### Installation
 
 **1. Clone the repository**
 
@@ -104,7 +149,7 @@ git clone https://github.com/bhavya-1407/rock-paper-scissors-cv.git
 **2. Navigate to the project directory**
 
 ```bash
-cd adv_rock_paper_scissors
+cd rock-paper-scissors-cv
 ```
 
 **3. Create a virtual environment**
@@ -113,7 +158,7 @@ cd adv_rock_paper_scissors
 python -m venv venv
 ```
 
-**4. Activate the virtual environment (Windows)**
+**4. Activate the environment (Windows)**
 
 ```powershell
 .\venv\Scripts\Activate
@@ -131,55 +176,51 @@ pip install opencv-python mediapipe scikit-learn numpy pandas joblib
 python game.py
 ```
 
-Make sure your webcam is connected and the required model files are available.
+Ensure that the required MediaPipe hand landmark model and trained classifier are available in their respective directories.
 
-## 🎮 Game Controls
+## 🎮 Controls
 
-| Key |           Action             |
-|-----|------------------------------|
-|  R  | Restart / Play another round |
-|  Q  | Quit the game                |
+| Key |       Action       |
+|-----|--------------------|
+|  R  | Play another round |
+|  Q  | Quit the game      |
 
-### Gameplay Sequence
+### Game Sequence
 
-The game follows this sequence:
+1. ROCK
+2. PAPER
+3. SCISSORS
+4. SHOOT!
+5. Gesture prediction and result display.
 
-1. **ROCK** – Countdown begins.
-2. **PAPER** – Countdown continues.
-3. **SCISSORS** – Prepare your gesture.
-4. **SHOOT!** – Show your hand gesture.
-5. **RESULT** – The predicted gesture and winner are displayed.
+The game keeps track of the scores across rounds until Q is pressed.
 
-The game maintains scores across multiple rounds until the user quits.
+## 🚧 What's Next?
 
-## 📊 Machine Learning Details
+This project is still evolving. Some of the improvements I would like to explore include:
 
-| Parameter | Value |
-|---|---|
-| Model | Random Forest Classifier |
-| Classes | Rock, Paper, Scissors |
-| Hand Landmarks | 21 |
-| Extracted Features | 210 |
-| Train-Test Split | 80:20 |
-| Number of Estimators | 100 |
-| Initial Model Accuracy | ~96.54% |
+- **Multiple Participants:** Collecting gesture samples from approximately 10 additional people.
+- **Better Generalization:** Training the model to recognize gestures across different hand shapes, sizes, and orientations.
+- **Unseen Data Evaluation:** Testing the model on participants whose data was never included in training.
+- **Prediction Stability:** Exploring ways to reduce inconsistent predictions during real-time gameplay.
+- **Game Improvements:** Making the interface more interactive and polished.
 
-*The initial accuracy was obtained using the original dataset and should not be treated as the final performance on unseen users or hand orientations.*
+## 💡 What I'm Exploring Through This Project
 
-## 🔮 Future Improvements
+This project has helped me get hands-on experience with:
 
-- Expand the dataset with samples from multiple participants.
-- Improve recognition across different hand orientations, distances, and lighting conditions.
-- Evaluate generalization on people whose data was not used during training.
-- Improve real-time prediction stability.
-- Develop a more polished game interface.
+- Python programming and working with external libraries.
+- Computer Vision and real-time webcam processing.
+- Hand landmark detection using MediaPipe.
+- Feature engineering and numerical data representation.
+- Dataset collection, preprocessing, and train-test splitting.
+- Training and evaluating a Machine Learning model.
+- Integrating a trained model into a real-time application.
 
-## 👩‍💻 Author
-
-**Bhavya Reddy Gollareddy**
-
-AI & Data Science Student 
+It is an ongoing exploration, and there's still a lot to experiment with!
 
 ---
 
-*Built as a hands-on exploration of Computer Vision, feature engineering, and Machine Learning.*
+**Built by Bhavya Reddy Gollareddy**
+
+*An ongoing hands-on exploration of Python, Machine Learning, and Computer Vision.*
